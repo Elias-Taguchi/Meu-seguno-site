@@ -1,0 +1,505 @@
+/* --- Reset e Fontes --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --primary: #008542;      /* Verde do futebol */
+  --primary-dark: #005a2b;
+  --secondary: #ffcc00;    /* Amarelo da bola/troféu */
+  --accent: #003399;       /* Azul */
+  --dark: #0f172a;
+  --light-bg: #f8fafc;
+  --white: #ffffff;
+  --gray-border: #e2e8f0;
+  --gray-text: #64748b;
+  
+  /* Cores da tabela */
+  --libertadores: #0284c7;
+  --sulamericana: #d97706;
+  --z4: #dc2626;
+}
+
+body {
+  background-color: var(--light-bg);
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Topbar --- */
+.topbar {
+  background-color: #0b1120;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  padding: 8px 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.topbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.social-links a {
+  color: #94a3b8;
+  margin-left: 12px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.social-links a:hover {
+  color: var(--secondary);
+}
+
+/* --- Header / Navbar --- */
+.header {
+  background-color: var(--dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--secondary);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.navbar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: var(--secondary);
+}
+
+/* --- Botões --- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--secondary);
+  color: var(--dark);
+}
+
+.btn-primary:hover {
+  background-color: #e6b800;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid var(--secondary);
+  color: var(--secondary);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--secondary);
+  color: var(--dark);
+}
+
+/* --- Badges --- */
+.badge {
+  display: inline-block;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.badge-accent {
+  background: var(--secondary);
+  color: var(--dark);
+}
+
+/* --- Hero Section --- */
+.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  padding: 50px 0;
+  border-bottom: 5px solid var(--primary);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+.hero-main h2 {
+  font-size: 2.2rem;
+  margin: 15px 0;
+  line-height: 1.2;
+}
+
+.hero-main p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.side-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid var(--secondary);
+  backdrop-filter: blur(5px);
+}
+
+.side-card h4 {
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+/* --- Main Layout: Jogos e Tabela --- */
+.main-content {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.flex-2 { flex: 2; }
+.flex-1 { flex: 1; }
+
+.section-title {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title.white {
+  color: var(--white);
+}
+
+/* --- Cards de Jogos --- */
+.match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.match-card {
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.match-info {
+  font-size: 0.8rem;
+  color: var(--gray-text);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.match-teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 40%;
+}
+
+.team:last-child {
+  justify-content: flex-end;
+}
+
+.badge-tag {
+  background: #f1f5f9;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--gray-text);
+}
+
+.versus {
+  background: var(--dark);
+  color: var(--secondary);
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.match-footer {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--gray-text);
+  border-top: 1px dashed var(--gray-border);
+  padding-top: 8px;
+}
+
+/* --- Tabela do Campeonato --- */
+.table-wrapper {
+  background: var(--white);
+  border-radius: 8px;
+  border: 1px solid var(--gray-border);
+  overflow: hidden;
+}
+
+.league-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.league-table th,
+.league-table td {
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.league-table th {
+  background-color: #f1f5f9;
+  color: var(--gray-text);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.league-table td:nth-child(2) {
+  text-align: left;
+  font-weight: 600;
+}
+
+.league-table tr {
+  border-bottom: 1px solid var(--gray-border);
+}
+
+/* Indicadores na tabela */
+.league-table tr.libertadores td:first-child {
+  border-left: 4px solid var(--libertadores);
+}
+
+.league-table tr.sulamericana td:first-child {
+  border-left: 4px solid var(--sulamericana);
+}
+
+.league-table tr.z4 td:first-child {
+  border-left: 4px solid var(--z4);
+}
+
+.table-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--gray-text);
+  flex-wrap: wrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.g-libertadores { background: var(--libertadores); }
+.g-sulamericana { background: var(--sulamericana); }
+.g-z4 { background: var(--z4); }
+
+/* --- Estatísticas --- */
+.stats-section {
+  background: var(--dark);
+  padding: 50px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 8px;
+  color: var(--white);
+}
+
+.stat-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-card ul {
+  list-style: none;
+}
+
+.stat-card li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+}
+
+.stat-card li:last-child {
+  border: none;
+}
+
+/* --- Newsletter --- */
+.newsletter-section {
+  background: var(--primary);
+  color: var(--white);
+  padding: 40px 0;
+}
+
+.newsletter-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+/* --- Rodapé --- */
+.footer {
+  background-color: #0b1120;
+  color: #94a3b8;
+  padding-top: 50px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-col h4 {
+  color: var(--white);
+  margin-bottom: 15px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--secondary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #1e293b;
+  font-size: 0.85rem;
+}
+
+/* --- Responsividade (Celular / Tablet) --- */
+@media (max-width: 850px) {
+  .hero-grid,
+  .main-content {
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+  
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .navbar ul {
+    gap: 15px;
+  }
+
+  .match-teams {
+    font-size: 0.95rem;
+  }
+}
